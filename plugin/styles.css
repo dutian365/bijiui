@@ -1,0 +1,70 @@
+/* ============================================================
+   WPS Light UI - 仿 WPS 浅色风格
+   由 EdgeEver 插件系统自动加载（styles.css 约定），无需改镜像、无需重建 Docker。
+
+   可调项全部集中在 :root 的 --wps-* 变量，改这里即可，不用动下面的规则。
+   ============================================================ */
+:root {
+  /* 字号 */
+  --wps-sidebar-size: 13px;      /* 左侧边栏文字 */
+  --wps-sidebar-sub-size: 12px;  /* 侧栏分组名、底部次要文字 */
+  --wps-list-title-size: 13.5px; /* 中间笔记列表标题 */
+  --wps-list-meta-size: 11.5px;  /* 中间列表摘要 / 日期 */
+  --wps-ui-size: 13px;           /* 顶部工具栏等通用 UI 文字 */
+
+  /* 配色（WPS 浅灰白） */
+  --wps-canvas: #f5f6f8;
+  --wps-sidebar-bg: #f2f3f5;
+  --wps-list-bg: #fafbfc;
+  --wps-editor-bg: #ffffff;
+  --wps-divider: #e5e6eb;
+  --wps-text: #1f2329;
+  --wps-text-muted: #8a9099;
+  --wps-accent: #2b6cb0;
+}
+
+/* ---------- 1. 背景配色：只在工作区界面生效，不影响弹窗/设置 ---------- */
+:root:not(.dark) {
+  --workspace-canvas: var(--wps-canvas);
+  --workspace-sidebar: var(--wps-sidebar-bg);
+  --workspace-memo-list: var(--wps-list-bg);
+  --workspace-editor: var(--wps-editor-bg);
+  --workspace-divider: var(--wps-divider);
+  --workspace-memo-divider: var(--wps-divider);
+}
+
+/* ---------- 2. 侧边栏字号 ---------- */
+/* #edgeever-notebook-sidebar 来自源码实测，是当前侧栏根节点的稳定锚点 */
+#edgeever-notebook-sidebar .text-xs,
+#edgeever-notebook-sidebar nav a,
+#edgeever-notebook-sidebar nav button,
+#edgeever-notebook-sidebar button {
+  font-size: var(--wps-sidebar-size) !important;
+}
+
+/* 分组标题、底部次要文字用 Tailwind 固定小字号类，这里单独覆盖 */
+#edgeever-notebook-sidebar .text-\[10px\],
+#edgeever-notebook-sidebar header,
+#edgeever-notebook-sidebar .edgeever-workspace-sidebar-footer {
+  font-size: var(--wps-sidebar-sub-size) !important;
+}
+
+/* ---------- 3. 中间笔记列表字号 ---------- */
+/* [data-memo-id] 来自源码实测，是每条笔记的稳定锚点 */
+[data-memo-id] .font-medium,
+[data-memo-id] .font-semibold {
+  font-size: var(--wps-list-title-size) !important;
+}
+
+[data-memo-id] .text-xs,
+[data-memo-id] .text-\[11px\],
+[data-memo-id] .text-\[10px\],
+[data-memo-id] time {
+  font-size: var(--wps-list-meta-size) !important;
+}
+
+/* ---------- 4. 通用 UI 字号（顶部工具栏，按需启用） ---------- */
+.edgeever-app-header button,
+.edgeever-app-header .text-xs {
+  font-size: var(--wps-ui-size) !important;
+}
