@@ -1,0 +1,19 @@
+{
+  "type": "plugin",
+  "id": "com.wpslight.ui",
+  "name": "WPS Light UI",
+  "version": "1.0.0",
+  "apiVersion": "2",
+  "settingsUi": "host",
+  "description": "仿 WPS 浅色风格：注入工作区背景、字体、字号与侧栏/列表字号。纯样式，无数据读写。",
+  "locales": {
+    "zh-CN": {
+      "name": "WPS 浅色界面",
+      "description": "仿 WPS 浅色风格：工作区背景、字体、字号与侧栏字号。纯样式插件，不读写任何笔记数据。"
+    }
+  },
+  "author": "custom",
+  "entry": "./main.js",
+  "platforms": ["web", "desktop"],
+  "permissions": []
+}
